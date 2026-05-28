@@ -111,13 +111,47 @@ export default function Home({ allPostsData }) {
           </div>
         </div>
       </section>
-      
+
+      <section className="library-cta">
+        <p>¿Querés pedir un libro prestado? Mirá nuestra biblioteca.</p>
+        <Link href="/books/" className="library-cta-button">
+          Explorar la biblioteca &rarr;
+        </Link>
+      </section>
+
       <style jsx>{`
         .intro {
           text-align: center;
           margin-bottom: 2rem;
         }
-        
+
+        .library-cta {
+          text-align: center;
+          margin: 3rem 0 1.5rem;
+          padding: 1.25rem;
+          border: 1px solid var(--border-color, #eaeaea);
+          border-radius: 6px;
+        }
+
+        .library-cta p {
+          margin: 0 0 0.75rem;
+          color: #444;
+        }
+
+        .library-cta-button {
+          display: inline-block;
+          padding: 0.5rem 1rem;
+          background-color: #333;
+          color: white;
+          border-radius: 4px;
+          text-decoration: none;
+          font-size: 0.9rem;
+        }
+
+        .library-cta-button:hover {
+          background-color: #555;
+        }
+
         .section-title {
           text-align: center;
           margin-bottom: 1.5rem;
