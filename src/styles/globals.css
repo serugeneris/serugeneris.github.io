@@ -1,17 +1,25 @@
 :root {
-  --background: #f2e9d8; /* Warm paper-like background similar to Kindle */
-  --foreground: #3a3a3a; /* Softer than black for better readability */
-  --container-width: 700px;
-  --spacing-unit: 1.5rem;
-  --border-color: rgba(0, 0, 0, 0.1);
-  --serif-font: Georgia, 'Times New Roman', serif; /* Serif font for Kindle-like reading */
-}
+  /* Papercut palette */
+  --bg: #e8e1ce;
+  --paper-1: #f7f1de; /* warm cream — main */
+  --paper-2: #ead7c0; /* peach */
+  --paper-3: #d4d1bc; /* sage */
+  --paper-4: #c8b39c; /* clay — for dark blocks */
+  --paper-5: #e2cfb2; /* sand */
+  --ink: #1a1612;
+  --ink-soft: #3a2f24;
+  --muted: #6a6052;
+  --accent: #aa3a22;
+  --rule: rgba(26, 22, 18, 0.15);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #dbd1b4; /* Warmer beige for dark mode */
-    --foreground: #3a3a3a;
-  }
+  /* Typography */
+  --sans: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+
+  /* Layout */
+  --container-width: 1080px;
+  --paper-shadow: 3px 4px 0 rgba(26, 22, 18, 0.15);
+  --paper-shadow-lg: 4px 5px 0 rgba(26, 22, 18, 0.18);
 }
 
 html,
@@ -22,15 +30,15 @@ body {
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: var(--serif-font); /* Serif font like Kindle */
+  color: var(--ink);
+  background: var(--bg);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-size: 3px 3px;
+  font-family: var(--serif);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  line-height: 1.6;
-  letter-spacing: 0.01em;
-  padding: var(--spacing-unit);
-  font-weight: 500;
+  line-height: 1.5;
+  font-weight: 400;
 }
 
 * {
@@ -41,38 +49,32 @@ body {
 
 a {
   color: inherit;
-  text-decoration: none; /* Kindle links are typically subtle */
-  border-bottom: 1px dotted var(--foreground);
-  padding-bottom: 1px;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
 }
 
 a:hover {
-  border-bottom: 1px solid var(--foreground);
+  color: var(--accent);
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--serif-font);
-  font-weight: normal; /* Kindle headings are not very bold */
-  margin: 1.5rem 0 1rem;
-  line-height: 1.3;
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
-h1 {
-  font-size: 1.8rem;
-  margin-block: 1.2rem; /* Explicitly add margin-block to address warning */
-}
-
-h2 {
-  font-size: 1.5rem;
-}
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
 
 p, ul, ol {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
-/* For code blocks */
 pre {
-  background-color: rgba(0, 0, 0, 0.05);
+  background-color: rgba(26, 22, 18, 0.06);
   padding: 1rem;
   overflow-x: auto;
   margin-bottom: 1.5rem;
@@ -81,45 +83,34 @@ pre {
   font-family: 'Courier New', monospace;
 }
 
-/* Date styling */
-.date {
-  font-size: 0.9rem;
-  margin-bottom: 1.5rem;
-  font-style: italic;
-  color: #666;
+code {
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+  background: rgba(26, 22, 18, 0.06);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
 }
 
-/* Container for centered content */
-.container {
-  max-width: var(--container-width);
-  margin: 0 auto;
-  padding: 0 1rem;
-  /* Add subtle paper texture shadow for Kindle-like feel */
-  box-shadow: 0 0 40px rgba(0, 0, 0, 0.03);
-  background-color: var(--background);
-  min-height: 100vh;
+button {
+  font: inherit;
+  cursor: pointer;
 }
+
+/* Reusable paper card — used by Layout, home, books pages */
+.paper-card {
+  background: var(--paper-1);
+  padding: 1.5rem 1.8rem;
+  box-shadow: var(--paper-shadow);
+  position: relative;
+}
+
+.paper-card.peach { background: var(--paper-2); }
+.paper-card.sage { background: var(--paper-3); }
+.paper-card.clay { background: var(--paper-4); color: var(--paper-1); }
+.paper-card.sand { background: var(--paper-5); }
 
 @media (max-width: 768px) {
   :root {
     --container-width: 100%;
-  }
-  
-  body {
-    padding: 0;
-  }
-  
-  .container {
-    box-shadow: none;
-  }
-  
-  h1 {
-    font-size: 1.6rem;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
   }
 }

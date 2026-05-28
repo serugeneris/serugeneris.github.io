@@ -2,28 +2,30 @@
 import Head from 'next/head';
 import { useState, useCallback } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import Layout from '../components/layout';
 import Search from '../components/search';
 import { getSortedPostsData } from '../../lib/posts';
 
+function formatDate(iso) {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-');
+  return `${d}·${m}·${y}`;
+}
+
 export default function Home({ allPostsData }) {
-  const [filteredPosts, setFilteredPosts] = useState(allPostsData.slice(1)); // Initialize with all posts except the first one
+  const [filteredPosts, setFilteredPosts] = useState(allPostsData.slice(1));
   const [isSearching, setIsSearching] = useState(false);
 
-  // The latest post is the first one in the array
   const latestPost = allPostsData[0];
-  // All other posts - when searching, use filtered posts, otherwise use all posts except the first one
+  const total = allPostsData.length;
   const otherPosts = isSearching ? filteredPosts : allPostsData.slice(1);
-  
+
   const handleSearch = useCallback((query) => {
     if (!query.trim()) {
       setFilteredPosts(allPostsData.slice(1));
       setIsSearching(false);
       return;
     }
-    
-    // Client-side filtering - only filter the posts after the first one
     const lowerCaseQuery = query.toLowerCase();
     const results = allPostsData.slice(1).filter(post => {
       return (
@@ -33,7 +35,6 @@ export default function Home({ allPostsData }) {
         (post.tags && post.tags.some(tag => tag.toLowerCase().includes(lowerCaseQuery)))
       );
     });
-    
     setFilteredPosts(results);
     setIsSearching(true);
   }, [allPostsData]);
@@ -47,269 +48,376 @@ export default function Home({ allPostsData }) {
         <meta property="og:image" content="/images/contrasentido.png" />
         <meta property="og:url" content="https://contrasentido.ar" />
       </Head>
-      
+
       {latestPost && (
-        <section className="featured-post">
-          <h2 className="section-title featured-post-title-heading">Última entrada</h2>
-          <div className="featured-post-container">
-            {latestPost.image && (
-              <div className="featured-post-image">
-                <Image 
-                  src={latestPost.image} 
-                  alt={latestPost.title}
-                  width={600}
-                  height={300}
-                  style={{
-                    maxWidth: '100%',
-                    maxHeight: '300px',
-                    objectFit: 'cover',
-                    borderRadius: '4px'
-                  }}
-                />
-              </div>
-            )}
-            <div className="featured-post-content">
-              <Link href={`/posts/${latestPost.id}`}>
-                <h3 className="featured-post-title">{latestPost.title}</h3>
-              </Link>
-              <div className="featured-post-date">{latestPost.date}</div>
-              <p className="featured-post-excerpt">{latestPost.description}</p>
-              <Link href={`/posts/${latestPost.id}`} className="read-more">
-                Leer mas &rarr;
-              </Link>
-            </div>
-          </div>
+        <section className="featured">
+          <article className="featured-paper">
+            <span className="stamp">Última</span>
+            <div className="num">№ {String(total).padStart(2, '0')} · {formatDate(latestPost.date)}</div>
+            <h2 className="featured-title">
+              <Link href={`/posts/${latestPost.id}`}>{latestPost.title}</Link>
+            </h2>
+            <p className="dek">{latestPost.description}</p>
+            <Link href={`/posts/${latestPost.id}`} className="read">Leer la entrada →</Link>
+          </article>
+          <div className="floater">Vol. III &nbsp;·&nbsp; № {String(total).padStart(2, '0')}</div>
         </section>
       )}
-      
-      <section className="content-section">
-        <div className="posts-search-container">
-          <div className="posts-container">
-            <h2 className="section-title">{isSearching ? 'Resultados de búsqueda' : 'Todas las demás entradas'}</h2>
-            {otherPosts.length > 0 ? (
-              <ul className="posts-list">
-                {otherPosts.map(({ id, date, title, description }) => (
-                  <li className="post-item" key={id}>
-                    <Link href={`/posts/${id}`}>
-                      <h3 className="post-title">{title}</h3>
-                    </Link>
-                    <div className="post-date">{date}</div>
-                    <p className="post-excerpt">{description}</p>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="no-posts">No se encontraron entradas que coincidan con los términos de búsqueda.</p>
-            )}
+
+      <div className="sec">
+        <h3 className="sec-title">{isSearching ? 'resultados' : 'archivo'}</h3>
+        <span className="rule"></span>
+        <span className="count">
+          {otherPosts.length} {otherPosts.length === 1 ? 'entrada' : 'entradas'}
+        </span>
+      </div>
+
+      <div className="search-row">
+        <Search onSearch={handleSearch} />
+      </div>
+
+      {otherPosts.length > 0 ? (
+        <div className="grid">
+          {otherPosts.map((post, i) => {
+            const num = String(total - 1 - i).padStart(2, '0');
+            const tone = ['peach', 'sage', 'sand', 'paper1', 'peach', 'sage'][i % 6];
+            return (
+              <article key={post.id} className={`card card-${tone} card-${i % 4}`}>
+                <span className="card-num">№ {num}</span>
+                <h3 className="card-title">
+                  <Link href={`/posts/${post.id}`}>{post.title}</Link>
+                </h3>
+                <p className="card-desc">{post.description}</p>
+                <div className="card-footer">{formatDate(post.date)}</div>
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        <p className="no-posts">No se encontraron entradas que coincidan con los términos de búsqueda.</p>
+      )}
+
+      <section className="library">
+        <span className="pin"></span>
+        <div className="library-paper">
+          <span className="library-icon">§</span>
+          <div className="library-text">
+            <h3>¿Querés pedir un libro prestado?</h3>
+            <p>Una biblioteca chica, abierta. Pedidos y devoluciones.</p>
           </div>
-          
-          <div className="search-sidebar">
-            <div className="sticky-search">
-              <h3 className="search-sidebar-title">Buscar Entradas</h3>
-              <Search onSearch={handleSearch} />
-            </div>
-          </div>
+          <Link href="/books/" className="library-btn">Biblioteca →</Link>
         </div>
       </section>
 
-      <section className="library-cta">
-        <p>¿Querés pedir un libro prestado? Mirá nuestra biblioteca.</p>
-        <Link href="/books/" className="library-cta-button">
-          Explorar la biblioteca &rarr;
-        </Link>
-      </section>
-
       <style jsx>{`
-        .intro {
-          text-align: center;
-          margin-bottom: 2rem;
-        }
-
-        .library-cta {
-          text-align: center;
-          margin: 3rem 0 1.5rem;
-          padding: 1.25rem;
-          border: 1px solid var(--border-color, #eaeaea);
-          border-radius: 6px;
-        }
-
-        .library-cta p {
-          margin: 0 0 0.75rem;
-          color: #444;
-        }
-
-        .library-cta-button {
-          display: inline-block;
-          padding: 0.5rem 1rem;
-          background-color: #333;
-          color: white;
-          border-radius: 4px;
-          text-decoration: none;
-          font-size: 0.9rem;
-        }
-
-        .library-cta-button:hover {
-          background-color: #555;
-        }
-
-        .section-title {
-          text-align: center;
-          margin-bottom: 1.5rem;
-          font-weight: 500;
-        }
-        
-        .featured-post {
-          margin-bottom: 3rem;
-          width: 100%;
+        /* Featured */
+        .featured {
+          margin-bottom: 4rem;
           position: relative;
-          border-bottom: 1px solid var(--border-color, #eaeaea);
         }
-        
-        .featured-post-title-heading {
+
+        .featured-paper {
+          background: var(--paper-1);
+          padding: 2.5rem 3rem;
+          transform: rotate(0.2deg);
+          box-shadow: var(--paper-shadow-lg);
           position: relative;
-          padding-bottom: 1rem;
-          margin-bottom: 2rem;
+          min-height: 280px;
         }
-        
-        .featured-post-title-heading:after {
-          content: '';
+
+        .stamp {
           position: absolute;
-          bottom: 0;
-          left: 25%;
-          right: 25%;
-          height: 1px;
-          background-color: var(--border-color, #eaeaea);
+          top: 1.2rem;
+          right: 2rem;
+          background: var(--accent);
+          color: var(--paper-1);
+          padding: 0.4rem 0.9rem;
+          font-family: var(--sans);
+          font-size: 0.72rem;
+          letter-spacing: 0.22em;
+          text-transform: uppercase;
+          font-weight: 700;
+          transform: rotate(2.5deg);
         }
-        
-        .featured-post-container {
-          display: flex;
-          align-items: center;
-          padding: 1.5rem;
-        }
-        
-        .featured-post-image {
-          width: 100%;
-          margin-bottom: 1.5rem;
-          text-align: center;
-          margin-right: 1rem;
-        }
-        
-        .featured-post-image img {
-          max-width: 100%;
-          max-height: 300px;
-          object-fit: cover;
-          border-radius: 4px;
-        }
-        
-        .featured-post-content {
-          width: 100%;
-          text-align: center;
-        }
-        
-        .featured-post-title {
-          margin: 0.5rem 0;
-          font-size: 1.5rem;
-        }
-        
-        .featured-post-date {
+
+        .num {
+          font-family: var(--serif);
           font-style: italic;
-          color: #666;
+          font-size: 1rem;
+          color: var(--muted);
+          margin-bottom: 0.6rem;
+        }
+
+        .featured-title {
+          font-family: var(--sans);
+          font-weight: 600;
+          font-size: clamp(2rem, 4.5vw, 3.2rem);
+          line-height: 1.02;
+          letter-spacing: -0.02em;
           margin-bottom: 1rem;
+          max-width: 700px;
         }
-        
-        .featured-post-excerpt {
-          margin-bottom: 1rem;
-        }
-        
-        .read-more {
-          display: inline-block;
-          padding: 0.5rem 1rem;
-          background-color: #333;
-          color: white;
-          border-radius: 4px;
-          text-decoration: none;
-          font-size: 0.9rem;
-        }
-        
-        .read-more:hover {
-          background-color: #555;
-        }
-        
-        .content-section {
-          width: 100%;
-        }
-        
-        .posts-search-container {
-          display: flex;
-          flex-direction: row;
-          width: 100%;
-          gap: 2rem;
-          justify-content: space-evenly;
-        }
-        
-        .sticky-search {
-          position: sticky;
-          top: 2rem;
-        }
-        
-        .posts-list {
-          list-style: none;
-          padding: 0;
-          text-align: left;
-        }
-        
-        .post-item {
-          margin-bottom: 2rem;
-          padding-bottom: 1.5rem;
-          border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-        }
-        
-        .post-item:last-child {
+
+        .featured-title :global(a) {
+          color: inherit;
           border-bottom: none;
         }
-        
-        .post-title {
-          margin: 0.5rem 0;
+
+        .featured-title :global(a:hover) {
+          color: var(--accent);
+        }
+
+        .dek {
+          font-family: var(--serif);
+          font-size: 1.1rem;
+          line-height: 1.5;
+          max-width: 580px;
+          margin-bottom: 1.2rem;
+        }
+
+        .featured-paper :global(a.read) {
+          display: inline-block;
+          font-family: var(--sans);
+          font-weight: 600;
+          font-size: 0.92rem;
+          color: var(--accent);
+          text-decoration: underline;
+          text-decoration-thickness: 2px;
+          text-underline-offset: 0.2em;
+          border-bottom: none;
+        }
+
+        .featured-paper :global(a.read:hover) {
+          color: var(--ink);
+        }
+
+        .floater {
+          position: absolute;
+          bottom: -1.5rem;
+          right: 2rem;
+          background: var(--paper-3);
+          padding: 0.7rem 1.1rem;
+          transform: rotate(-3deg);
+          font-family: var(--sans);
+          font-size: 0.85rem;
+          font-weight: 600;
+          box-shadow: 2px 3px 0 rgba(26, 22, 18, 0.15);
+        }
+
+        /* Section divider */
+        .sec {
+          display: flex;
+          align-items: baseline;
+          gap: 1rem;
+          margin: 3rem 0 1.5rem;
+        }
+
+        .sec-title {
+          font-family: var(--sans);
+          font-weight: 700;
+          font-size: 1.4rem;
+          background: var(--paper-2);
+          padding: 0.4rem 0.9rem;
+          transform: rotate(-1deg);
+        }
+
+        .rule {
+          flex: 1;
+          border-top: 2px dashed var(--ink);
+          opacity: 0.4;
+        }
+
+        .count {
+          font-family: var(--sans);
+          font-size: 0.78rem;
+          color: var(--muted);
           font-weight: 500;
         }
-        
-        .post-date {
+
+        /* Search row */
+        .search-row {
+          margin-bottom: 1.5rem;
+        }
+
+        /* Grid */
+        .grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 2rem 2.5rem;
+        }
+
+        .card {
+          padding: 1.5rem 1.8rem;
+          position: relative;
+          box-shadow: var(--paper-shadow);
+          transition: transform 0.2s;
+        }
+
+        .card-peach { background: var(--paper-2); }
+        .card-sage { background: var(--paper-3); }
+        .card-sand { background: var(--paper-5); }
+        .card-paper1 { background: var(--paper-1); }
+
+        .card-0 { transform: rotate(-0.6deg); }
+        .card-1 { transform: rotate(0.4deg); margin-top: 1.5rem; }
+        .card-2 { transform: rotate(0.5deg); }
+        .card-3 { transform: rotate(-0.3deg); margin-top: 1rem; }
+
+        .card:hover {
+          transform: rotate(0deg) translateY(-3px);
+        }
+
+        .card-num {
+          font-family: var(--serif);
           font-style: italic;
-          color: #666;
-          margin-bottom: 0.5rem;
+          font-size: 1.4rem;
+          color: var(--muted);
+          position: absolute;
+          top: 1rem;
+          right: 1.2rem;
         }
-        
-        .post-excerpt {
+
+        .card-title {
+          font-family: var(--sans);
+          font-weight: 600;
+          font-size: 1.6rem;
+          line-height: 1.1;
+          letter-spacing: -0.01em;
           margin-bottom: 0.5rem;
-          color: #444;
+          max-width: 85%;
         }
-        
+
+        .card-title :global(a) {
+          color: inherit;
+          border-bottom: none;
+        }
+
+        .card-title :global(a:hover) {
+          color: var(--accent);
+        }
+
+        .card-desc {
+          font-family: var(--serif);
+          color: var(--ink);
+          font-size: 0.98rem;
+          margin-bottom: 0.8rem;
+        }
+
+        .card-footer {
+          font-family: var(--sans);
+          font-size: 0.75rem;
+          color: var(--muted);
+          padding-top: 0.7rem;
+          border-top: 1px dashed rgba(26, 22, 18, 0.2);
+          font-weight: 500;
+        }
+
         .no-posts {
           text-align: center;
-          color: #666;
+          color: var(--muted);
           font-style: italic;
+          padding: 2rem 0;
         }
 
-        .search-sidebar {
-          min-width: 120px;
+        /* Library postcard */
+        .library {
+          margin-top: 4rem;
+          position: relative;
         }
 
-        .search-sidebar-title {
-          text-align: center;
+        .pin {
+          position: absolute;
+          top: -8px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 18px;
+          height: 18px;
+          border-radius: 50%;
+          background: var(--accent);
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+          border: 2px solid rgba(255, 255, 255, 0.5);
+          z-index: 2;
         }
-        
-        @media (max-width: 768px) {
-          .posts-search-container {
-            flex-direction: column;
+
+        .library-paper {
+          background: var(--paper-4);
+          padding: 2rem 2.5rem;
+          transform: rotate(-0.5deg);
+          display: grid;
+          grid-template-columns: auto 1fr auto;
+          gap: 1.5rem;
+          align-items: center;
+          box-shadow: var(--paper-shadow-lg);
+        }
+
+        .library-icon {
+          font-family: var(--serif);
+          font-style: italic;
+          font-size: 3rem;
+          line-height: 1;
+          color: var(--paper-1);
+        }
+
+        .library-text :global(h3) {
+          font-family: var(--sans);
+          font-weight: 600;
+          font-size: 1.4rem;
+          color: var(--paper-1);
+          margin-bottom: 0.2rem;
+        }
+
+        .library-text :global(p) {
+          font-family: var(--serif);
+          color: rgba(247, 241, 222, 0.85);
+          font-size: 0.95rem;
+          margin: 0;
+        }
+
+        .library-paper :global(a.library-btn) {
+          font-family: var(--sans);
+          font-size: 0.78rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          font-weight: 700;
+          padding: 0.7rem 1.1rem;
+          background: var(--paper-1);
+          color: var(--ink);
+          white-space: nowrap;
+          border-bottom: none;
+        }
+
+        .library-paper :global(a.library-btn:hover) {
+          background: var(--paper-2);
+          color: var(--ink);
+        }
+
+        @media (max-width: 760px) {
+          .featured-paper {
+            padding: 2rem 1.5rem;
           }
-          
-          .search-sidebar {
-            order: -1;
-            margin-bottom: 2rem;
+
+          .stamp {
+            top: 0.8rem;
+            right: 1rem;
           }
-          
-          .featured-post-container {
-            padding: 1rem;
+
+          .floater {
+            display: none;
+          }
+
+          .grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+          }
+
+          .card-0, .card-1, .card-2, .card-3 {
+            margin-top: 0;
+          }
+
+          .library-paper {
+            grid-template-columns: 1fr;
+            text-align: left;
+            padding: 1.5rem 1.8rem;
           }
         }
       `}</style>

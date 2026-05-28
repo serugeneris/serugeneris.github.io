@@ -4,67 +4,84 @@ import { useState } from 'react';
 export default function Search({ onSearch }) {
   const [query, setQuery] = useState('');
 
-  const handleSearch = (e) => {
+  const handleChange = (e) => {
+    const value = e.target.value;
+    setQuery(value);
+    onSearch(value);
+  };
+
+  const handleSubmit = (e) => {
     e.preventDefault();
     onSearch(query);
   };
 
   return (
-    <div className="search-container">
-      <form className="search-form" onSubmit={handleSearch}>
-        <input
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Ingresá el texto..."
-          className="search-input"
-        />
-        <button type="submit" className="search-button">Buscar</button>
-      </form>
+    <form className="search-form" onSubmit={handleSubmit}>
+      <input
+        type="search"
+        value={query}
+        onChange={handleChange}
+        placeholder="Buscar entradas…"
+        className="search-input"
+      />
+      <button type="submit" className="search-button" aria-label="Buscar">
+        Buscar
+      </button>
 
       <style jsx>{`
-        .search-container {
-          width: 100%;
-          margin-bottom: 2rem;
-        }
-
         .search-form {
           display: flex;
-          flex-direction: column;
-        }
-        
-        .search-input {
+          gap: 0.6rem;
           width: 100%;
-          padding: 0.5rem;
-          border: 1px solid #ddd;
-          border-radius: 4px;
-          font-size: 0.9rem;
+          background: var(--paper-1);
+          padding: 0.6rem;
+          box-shadow: var(--paper-shadow);
+          transform: rotate(-0.2deg);
+        }
+
+        .search-input {
+          flex: 1;
+          padding: 0.55rem 0.8rem;
+          border: 1px dashed rgba(26, 22, 18, 0.35);
+          background: transparent;
+          font-family: var(--serif);
+          font-size: 0.95rem;
+          color: var(--ink);
           outline: none;
         }
-        
+
+        .search-input::placeholder {
+          color: var(--muted);
+          font-style: italic;
+        }
+
+        .search-input:focus {
+          border-color: var(--accent);
+          border-style: solid;
+        }
+
         .search-button {
-          width: 100%;
-          padding: 0.5rem;
-          background-color: #333;
-          color: white;
+          padding: 0.55rem 1rem;
+          background: var(--ink);
+          color: var(--paper-1);
           border: none;
-          border-radius: 4px;
-          font-size: 0.9rem;
-          cursor: pointer;
+          font-family: var(--sans);
+          font-weight: 600;
+          font-size: 0.82rem;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
         }
-        
+
         .search-button:hover {
-          background-color: #555;
+          background: var(--accent);
         }
-        
-        @media (max-width: 768px) {
-          .search-input, .search-button {
-            width: 100%;
-            border-radius: 4px;
-            margin-bottom: 0.5rem;
+
+        @media (max-width: 480px) {
+          .search-form {
+            flex-direction: column;
           }
         }
       `}</style>
-    </div>
+    </form>
   );
 }

@@ -1,7 +1,14 @@
 // pages/posts/[id].js
+import Link from 'next/link';
 import Layout from '../../components/layout';
 import { getAllPostIds, getPostData } from '../../../lib/posts';
 import Head from 'next/head';
+
+function formatDate(iso) {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-');
+  return `${d}·${m}·${y}`;
+}
 
 export default function Post({ postData }) {
   return (
@@ -13,90 +20,181 @@ export default function Post({ postData }) {
         <meta property="og:image" content={postData.image || "https://contrasentido.ar/images/contrasentido.png"} />
         <meta property="og:url" content={`https://contrasentido.ar/posts/${postData.id}`} />
       </Head>
-      
-      <article className="post">
+
+      <article className="post-paper">
         <header className="post-header">
+          <div className="post-meta">Entrada · {formatDate(postData.date)}</div>
           <h1 className="post-title">{postData.title}</h1>
-          <div className="post-date">{postData.date}</div>
+          {postData.description && (
+            <p className="post-dek">{postData.description}</p>
+          )}
         </header>
-        
-        <div 
+
+        <div
           className="post-content"
-          dangerouslySetInnerHTML={{ __html: postData.contentHtml }} 
+          dangerouslySetInnerHTML={{ __html: postData.contentHtml }}
         />
       </article>
-      
+
+      <div className="back">
+        <Link href="/" className="back-link">← Volver al inicio</Link>
+      </div>
+
       <style jsx>{`
-        .post {
-          max-width: 100%;
-          width: 100%;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
+        .post-paper {
+          background: var(--paper-1);
+          padding: 3rem 3.5rem;
+          box-shadow: var(--paper-shadow-lg);
+          transform: rotate(-0.15deg);
+          max-width: 760px;
+          margin: 0 auto;
         }
-        
+
         .post-header {
-          margin-bottom: 2.5rem;
-          text-align: center;
-          width: 100%;
+          padding-bottom: 1.8rem;
+          margin-bottom: 2rem;
+          border-bottom: 1px dashed var(--rule);
         }
-        
+
+        .post-meta {
+          font-family: var(--sans);
+          font-size: 0.78rem;
+          letter-spacing: 0.22em;
+          text-transform: uppercase;
+          color: var(--accent);
+          font-weight: 700;
+          margin-bottom: 1rem;
+        }
+
         .post-title {
-          margin-bottom: 0.5rem;
-          line-height: 1.3;
+          font-family: var(--sans);
+          font-weight: 700;
+          font-size: clamp(1.8rem, 4vw, 2.8rem);
+          line-height: 1.05;
+          letter-spacing: -0.02em;
+          margin-bottom: 0.8rem;
         }
-        
-        .post-date {
+
+        .post-dek {
+          font-family: var(--serif);
           font-style: italic;
-          color: #666;
+          font-size: 1.1rem;
+          color: var(--ink-soft);
+          line-height: 1.5;
+          margin: 0;
         }
-        
+
         .post-content {
-          width: 100%;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
+          font-family: var(--serif);
+          font-size: 1.08rem;
+          line-height: 1.7;
+          color: var(--ink);
         }
-        
+
+        .post-content :global(p),
+        .post-content :global(ul),
+        .post-content :global(ol),
+        .post-content :global(blockquote),
+        .post-content :global(pre) {
+          margin-bottom: 1.3rem;
+        }
+
         .post-content :global(h2),
         .post-content :global(h3),
         .post-content :global(h4) {
-          margin-top: 2rem;
-          margin-bottom: 1rem;
-          text-align: center;
-          width: 100%;
+          font-family: var(--sans);
+          font-weight: 600;
+          letter-spacing: -0.01em;
+          margin: 2rem 0 0.8rem;
+          line-height: 1.2;
         }
-        
-        .post-content :global(p) {
-          margin-bottom: 1.5rem;
-          text-align: center;
-          width: 100%;
+
+        .post-content :global(h2) { font-size: 1.6rem; }
+        .post-content :global(h3) { font-size: 1.3rem; }
+        .post-content :global(h4) { font-size: 1.1rem; }
+
+        .post-content :global(a) {
+          color: var(--accent);
+          border-bottom: 1px solid var(--accent);
+          padding-bottom: 1px;
         }
-        
+
+        .post-content :global(a:hover) {
+          background: var(--accent);
+          color: var(--paper-1);
+          border-bottom-color: transparent;
+        }
+
         .post-content :global(ul),
         .post-content :global(ol) {
-          margin-bottom: 1.5rem;
-          width: 80%;
+          padding-left: 1.5rem;
         }
-        
+
         .post-content :global(li) {
-          margin-bottom: 0.5rem;
+          margin-bottom: 0.4rem;
         }
-        
+
         .post-content :global(blockquote) {
-          border-left: 3px solid #666;
-          padding-left: 1rem;
+          border-left: 3px solid var(--accent);
+          padding: 0.2rem 0 0.2rem 1.2rem;
           font-style: italic;
-          margin-left: 0;
-          margin-right: 0;
-          margin-bottom: 1.5rem;
+          color: var(--ink-soft);
         }
-        
+
         .post-content :global(img) {
           max-width: 100%;
           height: auto;
           display: block;
-          margin: 0 auto 1.5rem;
+          margin: 1.5rem auto;
+          box-shadow: 3px 4px 0 rgba(26, 22, 18, 0.18);
+        }
+
+        .post-content :global(em) {
+          font-style: italic;
+        }
+
+        .post-content :global(strong) {
+          font-weight: 600;
+        }
+
+        .post-content :global(hr) {
+          border: 0;
+          border-top: 1px dashed var(--rule);
+          margin: 2rem 0;
+        }
+
+        .back {
+          margin: 3rem auto 0;
+          max-width: 760px;
+          text-align: left;
+        }
+
+        .back :global(a.back-link) {
+          font-family: var(--sans);
+          font-weight: 600;
+          font-size: 0.88rem;
+          background: var(--paper-3);
+          padding: 0.6rem 1rem;
+          display: inline-block;
+          transform: rotate(-1deg);
+          box-shadow: 2px 3px 0 rgba(26, 22, 18, 0.15);
+          border-bottom: none;
+          color: var(--ink);
+        }
+
+        .back :global(a.back-link:hover) {
+          color: var(--accent);
+          transform: rotate(0deg) translateY(-2px);
+        }
+
+        @media (max-width: 720px) {
+          .post-paper {
+            padding: 2rem 1.5rem;
+          }
+
+          .post-content {
+            font-size: 1rem;
+          }
         }
       `}</style>
     </Layout>

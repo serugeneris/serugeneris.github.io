@@ -1,129 +1,174 @@
 // components/layout.js
 import Link from 'next/link';
 import Head from 'next/head';
-import Image from 'next/image';
 
 export default function Layout({ children, home = false }) {
+  const wordmark = (
+    <>Contra<span className="flipped" aria-hidden="true">s</span><span className="sr-only">s</span>entido</>
+  );
+
+  const brand = home ? (
+    <h1 className="brand-name">{wordmark}</h1>
+  ) : (
+    <h1 className="brand-name">
+      <Link href="/">{wordmark}</Link>
+    </h1>
+  );
+
   return (
-    <div className="kindle-container">
+    <div className="page">
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
-      
-      <header className="kindle-header">
-        <div className="header-content">
-          <Image 
-            src="/images/contrasentido.png"
-            alt="Contrasentido Logo"
-            width={50}
-            height={50}
-            className="site-logo"
-          />
-          {home ? (
-            <h2 className="site-title">Contrasentido</h2>
-          ) : (
-            <h2 className="site-title">
-              <Link href="/">Contrasentido</Link>
-            </h2>
-          )}
+
+      <header className="site-header">
+        <div className="header-paper">
+          <div className="brand">
+            {brand}
+            <span className="brand-sub">ensayos, lecturas y notas</span>
+          </div>
+          <nav className="site-nav">
+            <Link href="/" className={home ? 'on' : ''}>Inicio</Link>
+            <Link href="/books/">Biblioteca</Link>
+          </nav>
         </div>
       </header>
-      
-      <main className="kindle-content">{children}</main>
-      
-      {!home && (
-        <div className="pagination">
-          <Link href="/" className="prev-page">← Volver al inicio</Link>
-        </div>
-      )}
-      
-      <footer className="kindle-footer">
-        <div className="progress-indicator">
-          <div className="page-info">© {new Date().getFullYear()} Contrasentido</div>
-        </div>
+
+      <main className="site-main">{children}</main>
+
+      <footer className="site-footer">
+        <span>© {new Date().getFullYear()} Contrasentido</span>
+        <span>Buenos Aires</span>
       </footer>
-      
+
       <style jsx>{`
-        .kindle-container {
-          position: relative;
-          padding: 1.5rem 2rem;
-          max-width: 800px;
+        .page {
+          max-width: var(--container-width);
           margin: 0 auto;
+          padding: 2rem 1.5rem 5rem;
+          min-height: 100vh;
           display: flex;
           flex-direction: column;
+        }
+
+        .site-header {
+          margin-bottom: 2.5rem;
+        }
+
+        .header-paper {
+          background: var(--paper-1);
+          padding: 1.5rem 2rem;
+          display: grid;
+          grid-template-columns: 1fr auto;
+          gap: 1.5rem;
           align-items: center;
+          box-shadow: var(--paper-shadow);
+          transform: rotate(-0.4deg);
         }
-        
-        .kindle-header {
+
+        .brand {
           display: flex;
-          justify-content: center;
-          padding: 1rem 0 2rem;
-          margin-bottom: 2rem;
-          text-align: center;
-          border-bottom: 1px solid var(--border-color);
-          width: 100%;
+          align-items: baseline;
+          gap: 0.7rem;
+          flex-wrap: wrap;
         }
-        
-        .header-content {
-          display: flex;
-          align-items: center;
-          gap: 1rem;
-        }
-        
-        .site-logo {
-          border-radius: 4px;
-        }
-        
-        .site-title {
+
+        .brand :global(.brand-name) {
+          font-family: var(--sans);
+          font-weight: 700;
+          font-size: 1.8rem;
+          letter-spacing: -0.015em;
           margin: 0;
-          font-weight: normal;
-          letter-spacing: 0.5px;
-          font-size: 1.3rem;
         }
-        
-        .kindle-content {
-          min-height: 70vh;
-          width: 100%;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
+
+        .brand :global(.brand-name a) {
+          color: inherit;
+          border-bottom: none;
         }
-        
-        .pagination {
-          display: flex;
-          justify-content: center;
-          margin: 3rem 0 1.5rem;
-          font-size: 0.9rem;
-          color: #666;
+
+        .brand :global(.brand-name a:hover) {
+          color: var(--accent);
         }
-        
-        .prev-page, .next-page {
-          padding: 0.5rem 1rem;
+
+        .brand :global(.brand-name .flipped) {
+          display: inline-block;
+          transform: scaleX(-1);
+          color: var(--accent);
         }
-        
-        .kindle-footer {
-          margin-top: 2.5rem;
-          padding: 1rem 0;
-          border-top: 1px solid var(--border-color);
-          text-align: center;
-          font-size: 0.8rem;
-          color: #777;
-          width: 100%;
+
+        .brand :global(.sr-only) {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          padding: 0;
+          margin: -1px;
+          overflow: hidden;
+          clip: rect(0, 0, 0, 0);
+          white-space: nowrap;
+          border: 0;
         }
-        
-        .progress-indicator {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
-        
-        .page-info {
+
+        .brand-sub {
+          font-family: var(--serif);
           font-style: italic;
+          color: var(--muted);
+          font-size: 0.95rem;
         }
-        
-        @media (max-width: 768px) {
-          .kindle-container {
-            padding: 1rem;
+
+        .site-nav {
+          display: flex;
+          gap: 1.3rem;
+          font-family: var(--sans);
+          font-size: 0.9rem;
+          font-weight: 500;
+        }
+
+        .site-nav :global(a) {
+          color: var(--ink);
+          padding-bottom: 1px;
+          border-bottom: 1px solid transparent;
+        }
+
+        .site-nav :global(a.on) {
+          border-bottom-color: var(--accent);
+          color: var(--accent);
+        }
+
+        .site-nav :global(a:hover) {
+          border-bottom-color: var(--ink);
+          color: var(--ink);
+        }
+
+        .site-main {
+          flex: 1;
+          width: 100%;
+        }
+
+        .site-footer {
+          margin-top: 4rem;
+          padding-top: 1.2rem;
+          border-top: 1px dashed var(--ink);
+          opacity: 0.6;
+          display: flex;
+          justify-content: space-between;
+          font-family: var(--sans);
+          font-size: 0.78rem;
+          letter-spacing: 0.05em;
+          color: var(--muted);
+        }
+
+        @media (max-width: 640px) {
+          .page {
+            padding: 1.25rem 1rem 3rem;
+          }
+
+          .header-paper {
+            grid-template-columns: 1fr;
+            padding: 1.2rem 1.4rem;
+          }
+
+          .site-nav {
+            flex-wrap: wrap;
           }
         }
       `}</style>
