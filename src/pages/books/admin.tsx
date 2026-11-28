@@ -93,8 +93,10 @@ export default function Admin() {
       <section className="block block-add">
         <h2 className="block-title">Agregar un libro</h2>
         <form onSubmit={addBook} className="add-form">
-          <input placeholder="Título" value={title} onChange={(e) => setTitle(e.target.value)} required />
-          <input placeholder="Autor" value={author} onChange={(e) => setAuthor(e.target.value)} />
+          <label htmlFor="new-book-title" className="visually-hidden">Título</label>
+          <input id="new-book-title" placeholder="Título" value={title} onChange={(e) => setTitle(e.target.value)} required />
+          <label htmlFor="new-book-author" className="visually-hidden">Autor</label>
+          <input id="new-book-author" placeholder="Autor" value={author} onChange={(e) => setAuthor(e.target.value)} />
           <button type="submit">Agregar</button>
         </form>
       </section>

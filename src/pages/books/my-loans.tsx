@@ -84,7 +84,7 @@ export default function MyLoans() {
                 </h2>
                 {l.books?.author && <div className="author">por {l.books.author}</div>}
                 <div className="meta">
-                  Solicitado el {new Date(l.requested_at).toLocaleDateString()}
+                  Solicitado el {new Date(l.requested_at).toLocaleDateString('es-AR')}
                 </div>
               </li>
             );

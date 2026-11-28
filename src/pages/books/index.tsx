@@ -149,15 +149,19 @@ export default function BooksIndex() {
         </div>
       </section>
 
-      <div className="filters">
+      <div className="filters" role="search">
+        <label htmlFor="book-search" className="visually-hidden">Buscar libros</label>
         <input
+          id="book-search"
           type="search"
           placeholder="Buscar por título, autor o editorial…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           className="filter-input"
         />
+        <label htmlFor="book-status" className="visually-hidden">Filtrar por estado</label>
         <select
+          id="book-status"
           value={status}
           onChange={(e) => setStatus(e.target.value as StatusFilter)}
           className="filter-select"
@@ -172,7 +176,7 @@ export default function BooksIndex() {
       {loading && <p className="loading-msg">Cargando libros…</p>}
       {error && <p className="error-msg">{error}</p>}
       {!loading && (
-        <p className="count">
+        <p className="count" aria-live="polite">
           {filtered.length} de {books.length} {books.length === 1 ? 'libro' : 'libros'}
         </p>
       )}
@@ -215,13 +219,18 @@ export default function BooksIndex() {
               </div>
 
               {user && (
-                <button className="comments-toggle" onClick={() => toggleExpanded(b.id)}>
-                  {expanded ? '▾' : '▸'} Comentarios ({commentCount})
+                <button
+                  className="comments-toggle"
+                  aria-expanded={expanded}
+                  aria-controls={`comments-${b.id}`}
+                  onClick={() => toggleExpanded(b.id)}
+                >
+                  <span aria-hidden="true">{expanded ? '▾' : '▸'}</span> Comentarios ({commentCount})
                 </button>
               )}
 
               {expanded && user && (
-                <div className="comments">
+                <div className="comments" id={`comments-${b.id}`}>
                   {commentCount === 0 && <p className="empty">Aún no hay comentarios.</p>}
                   <ul className="comment-list">
                     {b.book_comments.map((c) => {
@@ -232,11 +241,12 @@ export default function BooksIndex() {
                           <div className="comment-head">
                             <strong>{name}</strong>
                             <span className="comment-date">
-                              {new Date(c.created_at).toLocaleDateString()}
+                              {new Date(c.created_at).toLocaleDateString('es-AR')}
                             </span>
                             {canDelete && (
                               <button
                                 className="link delete"
+                                aria-label={`Eliminar comentario de ${name}`}
                                 onClick={() => deleteComment(b.id, c.id)}
                               >
                                 eliminar
@@ -255,7 +265,11 @@ export default function BooksIndex() {
                       postComment(b.id);
                     }}
                   >
+                    <label htmlFor={`comment-${b.id}`} className="visually-hidden">
+                      Comentario sobre {b.title}
+                    </label>
                     <input
+                      id={`comment-${b.id}`}
                       type="text"
                       placeholder="Escribí un comentario…"
                       value={draft}
