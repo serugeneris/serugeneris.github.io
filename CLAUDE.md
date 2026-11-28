@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 - `npm run dev` — local dev server at http://localhost:3000
-- `npm run build` — static export into `out/` (Next.js `output: 'export'`)
+- `npm run build` — static export into `out/` (Next.js `output: 'export'`); `postbuild` then runs `scripts/generate-feeds.mjs` to write `out/feed.xml` and `out/sitemap.xml`
 - `npm run lint` — `next lint`
 - `npm run deploy` — builds and pushes `out/` to GitHub Pages via `gh-pages` (manual; CI usually handles this)
 
@@ -24,7 +24,8 @@ This is a **static-exported Next.js site** (Pages Router) deployed to GitHub Pag
 - Posts live as Markdown files in **`/posts/*.md`** at the repo root (not inside `src/`). Front matter (`title`, `date`, `description`, optional `tags`) is parsed by `gray-matter`.
 - All post loading goes through **`lib/posts.js`** (also at repo root, not `src/lib`). It reads from `posts/` via `fs` at build time and:
   - Derives `excerpt` and first-image `image` directly from the Markdown body using regex.
-  - Hardcodes `https://contrasentido.ar` as the base URL for absolute image URLs in `getPostData`.
+  - Site URL/name/description live in **`lib/site.mjs`** (`.mjs` so the Node feed script can import it too); use it instead of hardcoding `https://contrasentido.ar`.
+- Page `<head>` metadata (title, description, canonical, Open Graph, Twitter, JSON-LD) goes through **`src/components/seo.js`**.
 - Routing: `src/pages/index.jsx` (home, lists posts, client-side search) and `src/pages/posts/[id].js` (post page). Both use `getStaticProps` / `getStaticPaths` — required by `output: 'export'`.
 
 ### 2. Library (`/books/*`) — client-rendered, talks to Supabase
