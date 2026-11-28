@@ -1,6 +1,13 @@
 // components/seo.js
 import Head from 'next/head';
-import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, DEFAULT_IMAGE } from '../../lib/site.mjs';
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_DESCRIPTION,
+  DEFAULT_IMAGE,
+  DEFAULT_IMAGE_ALT,
+} from '../../lib/site.mjs';
 
 /**
  * Title, description, canonical URL, Open Graph and Twitter card tags.
@@ -17,9 +24,12 @@ export default function Seo({
   noindex = false,
   jsonLd,
 }) {
-  const fullTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
+  // Pages without a title (the home page) get the tagline so the title isn't just the bare name.
+  const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} — ${SITE_TAGLINE}`;
+  const socialTitle = title || fullTitle;
   const url = `${SITE_URL}${path}`;
   const absoluteImage = new URL(image, SITE_URL).href;
+  const isDefaultImage = absoluteImage === DEFAULT_IMAGE;
 
   return (
     <Head>
@@ -31,16 +41,20 @@ export default function Seo({
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:locale" content="es_AR" />
       <meta property="og:type" content={type} />
-      <meta property="og:title" content={title || SITE_NAME} />
+      <meta property="og:title" content={socialTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
       <meta property="og:image" content={absoluteImage} />
+      {isDefaultImage && <meta property="og:image:width" content="1200" />}
+      {isDefaultImage && <meta property="og:image:height" content="630" />}
+      {isDefaultImage && <meta property="og:image:alt" content={DEFAULT_IMAGE_ALT} />}
       {publishedTime && <meta property="article:published_time" content={publishedTime} />}
 
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title || SITE_NAME} />
+      <meta name="twitter:title" content={socialTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={absoluteImage} />
+      {isDefaultImage && <meta name="twitter:image:alt" content={DEFAULT_IMAGE_ALT} />}
 
       {jsonLd && (
         <script
