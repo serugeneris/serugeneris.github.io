@@ -2,7 +2,7 @@
   "name": "my-blog",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://serugeneris.github.io",
+  "homepage": "https://contrasentido.ar",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
