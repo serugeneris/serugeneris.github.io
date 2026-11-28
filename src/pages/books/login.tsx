@@ -21,7 +21,10 @@ export default function BooksLogin() {
 
   return (
     <Layout>
-      <Head><title>Iniciar sesión · Biblioteca</title></Head>
+      <Head>
+        <title>Iniciar sesión · Biblioteca</title>
+        <meta name="robots" content="noindex" />
+      </Head>
 
       <div className="login-wrap">
         <article className="login-paper">

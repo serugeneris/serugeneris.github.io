@@ -2,7 +2,8 @@
 import Link from 'next/link';
 import Layout from '../../components/layout';
 import { getAllPostIds, getPostData } from '../../../lib/posts';
-import Head from 'next/head';
+import Seo from '../../components/seo';
+import { SITE_URL, SITE_NAME, DEFAULT_IMAGE } from '../../../lib/site.mjs';
 
 function formatDate(iso) {
   if (!iso) return '';
@@ -13,13 +14,25 @@ function formatDate(iso) {
 export default function Post({ postData }) {
   return (
     <Layout>
-      <Head>
-        <title>{postData.title}</title>
-        <meta property="og:title" content={postData.title} />
-        <meta property="og:description" content={postData.description || "Contrasentido es un blog de temas variados."} />
-        <meta property="og:image" content={postData.image || "https://contrasentido.ar/images/contrasentido.png"} />
-        <meta property="og:url" content={`https://contrasentido.ar/posts/${postData.id}`} />
-      </Head>
+      <Seo
+        title={postData.title}
+        description={postData.description || postData.excerpt}
+        path={`/posts/${postData.id}/`}
+        image={postData.image || undefined}
+        type="article"
+        publishedTime={postData.date}
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: postData.title,
+          description: postData.description || postData.excerpt,
+          datePublished: postData.date,
+          image: postData.image || DEFAULT_IMAGE,
+          url: `${SITE_URL}/posts/${postData.id}/`,
+          inLanguage: 'es-AR',
+          publisher: { '@type': 'Organization', name: SITE_NAME },
+        }}
+      />
 
       <article className="post-paper">
         <header className="post-header">

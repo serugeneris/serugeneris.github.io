@@ -72,7 +72,10 @@ export default function Admin() {
 
   return (
     <Layout>
-      <Head><title>Admin · Biblioteca</title></Head>
+      <Head>
+        <title>Admin · Biblioteca</title>
+        <meta name="robots" content="noindex" />
+      </Head>
 
       <section className="intro">
         <div className="intro-paper">

@@ -1,10 +1,11 @@
 // pages/index.js
-import Head from 'next/head';
 import { useState, useCallback } from 'react';
 import Link from 'next/link';
 import Layout from '../components/layout';
 import Search from '../components/search';
+import Seo from '../components/seo';
 import { getSortedPostsData } from '../../lib/posts';
+import { SITE_NAME, SITE_URL } from '../../lib/site.mjs';
 
 function formatDate(iso) {
   if (!iso) return '';
@@ -41,13 +42,16 @@ export default function Home({ allPostsData }) {
 
   return (
     <Layout home>
-      <Head>
-        <title>Contrasentido</title>
-        <meta property="og:title" content="Contrasentido" />
-        <meta property="og:description" content="Bienvenidos a Contrasentido, un blog de temas variados." />
-        <meta property="og:image" content="/images/contrasentido.png" />
-        <meta property="og:url" content="https://contrasentido.ar" />
-      </Head>
+      <Seo
+        description="Contrasentido: ensayos, lecturas y notas desde Buenos Aires. Política, educación, tecnología y cultura."
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'Blog',
+          name: SITE_NAME,
+          url: `${SITE_URL}/`,
+          inLanguage: 'es-AR',
+        }}
+      />
 
       {latestPost && (
         <section className="featured">
