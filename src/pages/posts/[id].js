@@ -18,7 +18,12 @@ export default function Post({ postData }) {
         title={postData.title}
         description={postData.description || postData.excerpt}
         path={`/posts/${postData.id}/`}
-        image={postData.image || undefined}
+        // The title card when one has been rendered; otherwise Seo's default card.
+        // (The post's own first image isn't 1200×630 and may be WebP, which some previews reject.)
+        image={postData.ogImage || undefined}
+        imageWidth={postData.ogImage ? 1200 : undefined}
+        imageHeight={postData.ogImage ? 630 : undefined}
+        imageAlt={postData.ogImage ? `${postData.title} · ${SITE_NAME}` : undefined}
         type="article"
         publishedTime={postData.date}
         jsonLd={{

@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  Template for public/images/og/<post-id>.png (1200×630 social preview card per post).
+  Filled in and rendered by scripts/og/render.cjs.
+-->
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=block" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    background: #e8e1ce;
+    background-image: radial-gradient(rgba(0,0,0,0.06) 1.5px, transparent 1.5px);
+    background-size: 6px 6px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .scrap { position: absolute; box-shadow: 6px 8px 0 rgba(26,22,18,0.15); }
+  .s1 { background: #ead7c0; width: 380px; height: 260px; left: -70px; bottom: -90px; transform: rotate(7deg); }
+  .s2 { background: #d4d1bc; width: 420px; height: 240px; right: -90px; top: -70px; transform: rotate(-5deg); }
+  .paper {
+    position: relative;
+    background: #f7f1de;
+    padding: 64px 84px 92px;
+    box-shadow: 8px 10px 0 rgba(26,22,18,0.18);
+    transform: rotate(-0.8deg);
+    width: 1000px;
+  }
+  .eyebrow {
+    font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700;
+    font-size: 22px; letter-spacing: 0.18em; text-transform: uppercase; color: #aa3a22;
+    margin-bottom: 26px;
+  }
+  h1 {
+    font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700;
+    font-size: 84px; line-height: 1.04; letter-spacing: -0.02em; color: #1a1612;
+    /* render.cjs shrinks the font until the title is at most 270px tall */
+  }
+  .rule { height: 3px; background: #1a1612; width: 120px; margin-top: 34px; }
+  .footer {
+    position: absolute; left: 84px; right: 48px; bottom: 30px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; color: #1a1612;
+  }
+  .flipped { display: inline-block; transform: scaleX(-1); color: #aa3a22; }
+  .url { font-size: 22px; color: #6a6052; }
+</style>
+</head>
+<body>
+  <div class="scrap s1"></div><div class="scrap s2"></div>
+  <div class="paper">
+    <div class="eyebrow" id="date"></div>
+    <h1 id="title"></h1>
+    <div class="rule"></div>
+    <div class="footer">
+      <span>Contra<span class="flipped">s</span>entido</span>
+      <span class="url">contrasentido.ar</span>
+    </div>
+  </div>
+</body>
+</html>
