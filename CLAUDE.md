@@ -10,7 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run og` — renders social cards (`public/images/og-default.png` and `public/images/og/<post-id>.png`) from `scripts/og/*.html` with Playwright. Not run in CI; the PNGs are committed. Run it after adding a post.
 - `npm run optimize-image -- <file>` — converts an image to WebP (max 1600px wide) for posts
 - `npm run icons` — renders the favicon set from `public/icon.svg`
-- `npm run covers -- <books.json> [out]` — finds Open Library covers for books with no `cover_url` (title + author search; books have no ISBNs) and writes `<out>.json` for review plus `<out>.sql` with guarded UPDATEs. Export the input with the query in the script's header. Run it after adding books.
+- `npm run covers -- <books.json> [out]` — finds covers for books with no `cover_url` on Open Library, then Google Books (needs `GOOGLE_BOOKS_API_KEY`), by title + author search since books have no ISBNs, and writes `<out>.json` for review plus `<out>.sql` with guarded UPDATEs. Export the input with the query in the script's header. Run it after adding books.
 - `npm run deploy` — builds and pushes `out/` to GitHub Pages via `gh-pages` (manual; CI usually handles this)
 
 Pull requests run lint + build via `.github/workflows/ci.yml`. `.github/workflows/supabase-keepalive.yml` reads one row from `books` every 3 days so the free-tier project isn't paused for inactivity. The site is auto-deployed on push to `main` by `.github/workflows/nextjs.yml`, which builds and uploads `out/` as a GitHub Pages artifact. The workflow injects `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` from repo secrets at build time.
