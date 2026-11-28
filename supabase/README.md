@@ -10,11 +10,19 @@
    (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`) under
    Settings → Secrets and variables → Actions.
 6. Authentication → URL Configuration:
-   - Site URL: `https://serugeneris.github.io`
-   - Additional redirect URLs: `https://serugeneris.github.io/books/`,
-     `http://localhost:3000/books/`
-7. Sign in once via `/books/login`, then in the Supabase SQL editor:
-   `insert into public.admins (user_id) values ('<your-uuid-from-Auth>>Users');`
+   - Site URL: `https://contrasentido.ar`
+   - Redirect URLs: `https://contrasentido.ar/**`, `https://www.contrasentido.ar/**`,
+     `http://localhost:3000/**`
+7. Authentication → Sign In / Providers: enable Google (the only sign-in method the app offers).
+8. Optional, for Telegram alerts on new loan requests: Project Settings → Vault →
+   add a secret named `telegram_bot_token`, and put your chat id in
+   `notify_loan_request()` (see `schema.sql`).
+9. Sign in once via `/books/login`, then find your user id under Authentication → Users and run:
+   `insert into public.admins (user_id) values ('<your-user-id>');`
+
+The free tier pauses projects after about a week without activity;
+`.github/workflows/supabase-keepalive.yml` prevents that as long as the repo
+secrets above are set.
 
 ## Changing the schema
 
