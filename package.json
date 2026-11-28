@@ -8,12 +8,16 @@
     "build": "next build",
     "postbuild": "node scripts/generate-feeds.mjs",
     "start": "next start",
-    "lint": "next lint",
-    "deploy": "node scripts/deploy.mjs"
+    "lint": "eslint .",
+    "deploy": "node scripts/deploy.mjs",
+    "icons": "node scripts/icons/render.mjs",
+    "optimize-image": "node scripts/optimize-image.mjs",
+    "og": "node scripts/og/render.cjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.106.2",
     "gray-matter": "^4.0.3",
+    "hast-util-sanitize": "^5.0.2",
     "next": "16.2.6",
     "react": "^18",
     "react-dom": "^18",
@@ -27,6 +31,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
     "gh-pages": "^6.1.1",
+    "sharp": "^0.34.5",
     "typescript": "^5"
   }
 }

@@ -22,18 +22,23 @@ export function useUser() {
 }
 
 export function useIsAdmin(userId: string | undefined) {
-  const [isAdmin, setIsAdmin] = useState(false);
+  // Remember which user the answer is for, so a stale response (or a signed-out
+  // user) never reads as admin, without resetting state synchronously in the effect.
+  const [result, setResult] = useState<{ userId: string; isAdmin: boolean } | null>(null);
   useEffect(() => {
-    if (!userId) {
-      setIsAdmin(false);
-      return;
-    }
+    if (!userId) return;
+    let cancelled = false;
     getSupabase()
       .from('admins')
       .select('user_id')
       .eq('user_id', userId)
       .maybeSingle()
-      .then(({ data }) => setIsAdmin(!!data));
+      .then(({ data }) => {
+        if (!cancelled) setResult({ userId, isAdmin: !!data });
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [userId]);
-  return isAdmin;
+  return !!userId && result?.userId === userId && result.isAdmin;
 }

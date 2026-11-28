@@ -13,8 +13,9 @@
   --rule: rgba(26, 22, 18, 0.15);
 
   /* Typography */
-  --sans: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  /* --font-sans/--font-serif are set in _app.tsx by next/font (self-hosted) */
+  --sans: var(--font-sans, 'Bricolage Grotesque'), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --serif: var(--font-serif, 'Newsreader'), Georgia, 'Times New Roman', serif;
 
   /* Layout */
   --container-width: 1080px;
