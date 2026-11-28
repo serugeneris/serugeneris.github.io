@@ -80,7 +80,7 @@ export default function Admin() {
       <section className="intro">
         <div className="intro-paper">
           <span className="tag">§ Admin</span>
-          <h2>Panel de biblioteca</h2>
+          <h1>Panel de biblioteca</h1>
           <p className="sub">Gestionar libros, solicitudes y préstamos activos.</p>
         </div>
       </section>
@@ -91,7 +91,7 @@ export default function Admin() {
 
       {/* Add book */}
       <section className="block block-add">
-        <h3 className="block-title">Agregar un libro</h3>
+        <h2 className="block-title">Agregar un libro</h2>
         <form onSubmit={addBook} className="add-form">
           <input placeholder="Título" value={title} onChange={(e) => setTitle(e.target.value)} required />
           <input placeholder="Autor" value={author} onChange={(e) => setAuthor(e.target.value)} />
@@ -101,10 +101,10 @@ export default function Admin() {
 
       {/* Pending */}
       <section className="block">
-        <h3 className="block-title">
+        <h2 className="block-title">
           Solicitudes pendientes
           <span className="badge">{pendingLoans.length}</span>
-        </h3>
+        </h2>
         {pendingLoans.length === 0 ? (
           <p className="empty">No hay solicitudes pendientes.</p>
         ) : (
@@ -127,10 +127,10 @@ export default function Admin() {
 
       {/* Active */}
       <section className="block">
-        <h3 className="block-title">
+        <h2 className="block-title">
           Préstamos activos
           <span className="badge">{activeLoans.length}</span>
-        </h3>
+        </h2>
         {activeLoans.length === 0 ? (
           <p className="empty">No hay préstamos activos.</p>
         ) : (
@@ -152,10 +152,10 @@ export default function Admin() {
 
       {/* All books */}
       <section className="block">
-        <h3 className="block-title">
+        <h2 className="block-title">
           Todos los libros
           <span className="badge">{books.length}</span>
-        </h3>
+        </h2>
         <ul className="list compact">
           {books.map((b) => (
             <li key={b.id} className="row">
@@ -190,7 +190,7 @@ export default function Admin() {
           margin-bottom: 0.3rem;
         }
 
-        .intro-paper h2 {
+        .intro-paper h1 {
           font-family: var(--sans);
           font-weight: 700;
           font-size: 1.8rem;
