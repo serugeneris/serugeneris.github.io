@@ -3,7 +3,7 @@ title: "El contrasentido"
 date: "2025-05-05"
 description: "Un intento de manifiesto que de sentido al contrasentido"
 ---
-![angelus-novus](/images/Klee-angelus-novus.webp)
+![«Angelus Novus» (1920), de Paul Klee: un ángel de ojos muy abiertos y alas desplegadas sobre un fondo ocre](/images/Klee-angelus-novus.webp)
 
 Después de una búsqueda extensa, no me fue posible encontrar algun trabajo cuyo objeto fuera el término _contrasentido_ y que yo pudiera comentar. Ni siquiera con la ayuda de las muchas herramientas de IA obtuve algo que me pareciera adecuado. Ahí fue cuando me di cuenta que lo que exigía este espacio era más bien una reflexión del término, que sirviera a su vez como una suerte de manifiesto.
 Por vicio de profesión, recurrí al diccionario de la RAE, a la muy bastardeada etimología y al ejercicio del perenne pensamiento (todavía no reemplazado del todo y bastante defectuoso en la ejecución) para atar algunos cabos y darle una dirección general (siempre aproximada) a los textos que pueden encontrar buceando este sitio. Vamos entonces a ver juntos si hay algun fruto de este esfuerzo.
