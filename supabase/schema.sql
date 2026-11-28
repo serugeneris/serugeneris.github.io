@@ -82,6 +82,7 @@ create index book_comments_book_idx on public.book_comments(book_id);
 create or replace function public.sync_book_status()
 returns trigger
 language plpgsql
+set search_path = public
 as $$
 begin
   if (tg_op = 'INSERT' or tg_op = 'UPDATE') and new.status = 'approved' then
@@ -217,7 +218,15 @@ grant usage on schema public to anon, authenticated;
 -- restrict which rows the role can actually see or modify.
 grant select, insert, update, delete on all tables in schema public to authenticated;
 grant usage, select, update on all sequences in schema public to authenticated;
-grant execute on all functions in schema public to authenticated;
+
+-- Functions: not part of the public API. Trigger functions don't need EXECUTE to
+-- fire, so nobody gets it; is_admin() is called by authenticated RLS policies.
+-- (Postgres grants EXECUTE to PUBLIC by default, hence the explicit revokes.)
+revoke execute on function public.handle_new_user()     from public, anon, authenticated;
+revoke execute on function public.notify_loan_request() from public, anon, authenticated;
+revoke execute on function public.sync_book_status()    from public, anon, authenticated;
+revoke execute on function public.is_admin()            from public, anon;
+grant  execute on function public.is_admin()            to authenticated;
 
 -- anon: read-only access to the tables explicitly opened for public browse.
 -- (The book_comments grant is dormant because its RLS policy still restricts
@@ -232,6 +241,8 @@ alter default privileges in schema public
   grant usage, select, update on sequences to authenticated;
 alter default privileges in schema public
   grant execute on functions to authenticated;
+-- ^ New functions are still callable by signed-in users via /rest/v1/rpc/;
+--   revoke per function when that isn't intended (as above).
 
 -- ---------- Bootstrap ----------
 -- After you sign in once via the app, find your user id in Auth → Users and run:
