@@ -84,7 +84,9 @@ function pick(book, docs) {
     if (edition?.cover_i > 0) {
       return { coverId: edition.cover_i, source: spanish ? 'edition-spa' : 'edition', olKey: edition.key, olTitle: edition.title, score };
     }
-    if (doc.cover_i > 0) {
+    // The work's default cover is often a foreign edition: only use it when the
+    // work's own title matches what's on the shelf.
+    if (doc.cover_i > 0 && titleScore(book.title, doc.title) >= minScore) {
       return { coverId: doc.cover_i, source: 'work', olKey: doc.key, olTitle: doc.title, score };
     }
   }
