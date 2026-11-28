@@ -7,6 +7,8 @@ import { useUser, useIsAdmin } from '@/lib/useUser';
 
 type StatusFilter = 'all' | 'available' | 'loaned' | 'unavailable';
 type BookWithComments = Book & { book_comments: BookComment[] };
+// Result of the last action on a book, shown inside that book's card.
+type Notice = { bookId: number; kind: 'ok' | 'error'; text: string };
 
 const BOOK_STATUS_LABEL: Record<Book['status'], string> = {
   available: 'disponible',
@@ -31,6 +33,7 @@ export default function BooksIndex() {
   const [expandedId, setExpandedId] = useState<number | null>(null);
   const [draft, setDraft] = useState('');
   const [posting, setPosting] = useState(false);
+  const [notice, setNotice] = useState<Notice | null>(null);
 
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<StatusFilter>('all');
@@ -64,27 +67,30 @@ export default function BooksIndex() {
 
   async function requestLoan(bookId: number) {
     if (!user) return;
+    setNotice(null);
     setRequestingId(bookId);
     const { error } = await getSupabase()
       .from('loans')
       .insert({ book_id: bookId, borrower_id: user.id });
     setRequestingId(null);
     if (error) {
-      alert(`No se pudo solicitar: ${error.message}`);
+      setNotice({ bookId, kind: 'error', text: `No se pudo solicitar: ${error.message}` });
       return;
     }
-    alert('Solicitud enviada. Te respondemos pronto.');
+    setNotice({ bookId, kind: 'ok', text: 'Solicitud enviada. Te respondemos pronto.' });
   }
 
   function toggleExpanded(bookId: number) {
     setExpandedId((curr) => (curr === bookId ? null : bookId));
     setDraft('');
+    setNotice(null);
   }
 
   async function postComment(bookId: number) {
     if (!user) return;
     const body = draft.trim();
     if (!body) return;
+    setNotice(null);
     setPosting(true);
     const { data, error } = await getSupabase()
       .from('book_comments')
@@ -93,7 +99,11 @@ export default function BooksIndex() {
       .single();
     setPosting(false);
     if (error || !data) {
-      alert(`No se pudo publicar: ${error?.message ?? 'error desconocido'}`);
+      setNotice({
+        bookId,
+        kind: 'error',
+        text: `No se pudo publicar: ${error?.message ?? 'error desconocido'}`,
+      });
       return;
     }
     const inserted = (data as unknown) as BookComment;
@@ -108,9 +118,10 @@ export default function BooksIndex() {
   }
 
   async function deleteComment(bookId: number, commentId: number) {
+    setNotice(null);
     const { error } = await getSupabase().from('book_comments').delete().eq('id', commentId);
     if (error) {
-      alert(`No se pudo eliminar: ${error.message}`);
+      setNotice({ bookId, kind: 'error', text: `No se pudo eliminar: ${error.message}` });
       return;
     }
     setBooks((prev) =>
@@ -180,6 +191,9 @@ export default function BooksIndex() {
           {filtered.length} de {books.length} {books.length === 1 ? 'libro' : 'libros'}
         </p>
       )}
+
+      {/* Always rendered so screen readers pick up changes; the visible copy is in the card. */}
+      <p className="visually-hidden" role="status">{notice?.text ?? ''}</p>
 
       <ul className="book-list">
         {filtered.map((b, i) => {
@@ -281,6 +295,10 @@ export default function BooksIndex() {
                     </button>
                   </form>
                 </div>
+              )}
+
+              {notice?.bookId === b.id && (
+                <p className={`notice notice-${notice.kind}`}>{notice.text}</p>
               )}
             </li>
           );
@@ -410,6 +428,19 @@ export default function BooksIndex() {
           color: var(--muted);
           padding: 0.5rem 0;
         }
+
+        .notice {
+          font-family: var(--sans);
+          font-size: 0.9rem;
+          font-weight: 600;
+          margin: 0.8rem 0 0;
+          padding: 0.5rem 0.8rem;
+          background: var(--paper-1);
+          box-shadow: 2px 3px 0 rgba(26, 22, 18, 0.12);
+        }
+
+        .notice-ok { color: var(--ink); border-left: 3px solid var(--ink); }
+        .notice-error { color: var(--accent); border-left: 3px solid var(--accent); }
 
         .error-msg {
           font-family: var(--sans);
