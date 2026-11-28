@@ -14,6 +14,7 @@ export default function Admin() {
   const [books, setBooks] = useState<Book[]>([]);
   const [title, setTitle] = useState('');
   const [author, setAuthor] = useState('');
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isAdmin) return;
@@ -33,8 +34,9 @@ export default function Admin() {
   async function addBook(e: React.FormEvent) {
     e.preventDefault();
     if (!title.trim()) return;
+    setError(null);
     const { error } = await getSupabase().from('books').insert({ title, author: author || null });
-    if (error) { alert(error.message); return; }
+    if (error) { setError(`No se pudo agregar el libro: ${error.message}`); return; }
     setTitle(''); setAuthor('');
     refresh();
   }
@@ -42,8 +44,9 @@ export default function Admin() {
   async function decideLoan(id: number, status: 'approved' | 'declined' | 'returned') {
     const patch: Record<string, unknown> = { status, decided_at: new Date().toISOString() };
     if (status === 'returned') patch.returned_at = new Date().toISOString();
+    setError(null);
     const { error } = await getSupabase().from('loans').update(patch).eq('id', id);
-    if (error) { alert(error.message); return; }
+    if (error) { setError(`No se pudo actualizar el préstamo: ${error.message}`); return; }
     refresh();
   }
 
@@ -80,7 +83,7 @@ export default function Admin() {
       <section className="intro">
         <div className="intro-paper">
           <span className="tag">§ Admin</span>
-          <h2>Panel de biblioteca</h2>
+          <h1>Panel de biblioteca</h1>
           <p className="sub">Gestionar libros, solicitudes y préstamos activos.</p>
         </div>
       </section>
@@ -89,22 +92,28 @@ export default function Admin() {
         <Link href="/books/" className="back-link">← Volver a la biblioteca</Link>
       </p>
 
+      {/* Always rendered so screen readers announce errors when they appear. Sticky so
+          it stays visible when the failing action was further down the page. */}
+      <div role="alert" className={error ? 'error-banner' : undefined}>{error}</div>
+
       {/* Add book */}
       <section className="block block-add">
-        <h3 className="block-title">Agregar un libro</h3>
+        <h2 className="block-title">Agregar un libro</h2>
         <form onSubmit={addBook} className="add-form">
-          <input placeholder="Título" value={title} onChange={(e) => setTitle(e.target.value)} required />
-          <input placeholder="Autor" value={author} onChange={(e) => setAuthor(e.target.value)} />
+          <label htmlFor="new-book-title" className="visually-hidden">Título</label>
+          <input id="new-book-title" placeholder="Título" value={title} onChange={(e) => setTitle(e.target.value)} required />
+          <label htmlFor="new-book-author" className="visually-hidden">Autor</label>
+          <input id="new-book-author" placeholder="Autor" value={author} onChange={(e) => setAuthor(e.target.value)} />
           <button type="submit">Agregar</button>
         </form>
       </section>
 
       {/* Pending */}
       <section className="block">
-        <h3 className="block-title">
+        <h2 className="block-title">
           Solicitudes pendientes
           <span className="badge">{pendingLoans.length}</span>
-        </h3>
+        </h2>
         {pendingLoans.length === 0 ? (
           <p className="empty">No hay solicitudes pendientes.</p>
         ) : (
@@ -127,10 +136,10 @@ export default function Admin() {
 
       {/* Active */}
       <section className="block">
-        <h3 className="block-title">
+        <h2 className="block-title">
           Préstamos activos
           <span className="badge">{activeLoans.length}</span>
-        </h3>
+        </h2>
         {activeLoans.length === 0 ? (
           <p className="empty">No hay préstamos activos.</p>
         ) : (
@@ -152,10 +161,10 @@ export default function Admin() {
 
       {/* All books */}
       <section className="block">
-        <h3 className="block-title">
+        <h2 className="block-title">
           Todos los libros
           <span className="badge">{books.length}</span>
-        </h3>
+        </h2>
         <ul className="list compact">
           {books.map((b) => (
             <li key={b.id} className="row">
@@ -190,7 +199,7 @@ export default function Admin() {
           margin-bottom: 0.3rem;
         }
 
-        .intro-paper h2 {
+        .intro-paper h1 {
           font-family: var(--sans);
           font-weight: 700;
           font-size: 1.8rem;
@@ -206,6 +215,20 @@ export default function Admin() {
         }
 
         .back-line { margin: 1.5rem 0 1rem; }
+
+        .error-banner {
+          position: sticky;
+          top: 0.5rem;
+          z-index: 5;
+          font-family: var(--sans);
+          font-weight: 600;
+          color: var(--accent);
+          background: var(--paper-1);
+          border-left: 3px solid var(--accent);
+          box-shadow: var(--paper-shadow);
+          padding: 0.6rem 1rem;
+          margin-bottom: 1rem;
+        }
 
         .back-line :global(a.back-link) {
           font-family: var(--sans);

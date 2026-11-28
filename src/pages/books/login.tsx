@@ -29,7 +29,7 @@ export default function BooksLogin() {
       <div className="login-wrap">
         <article className="login-paper">
           <span className="tag">§ Iniciar sesión</span>
-          <h2>Iniciar sesión en la biblioteca</h2>
+          <h1>Iniciar sesión en la biblioteca</h1>
           <p className="sub">Ingresá con tu cuenta de Google. Sin contraseñas.</p>
 
           <button type="button" className="google-btn" onClick={onGoogle}>
@@ -75,7 +75,7 @@ export default function BooksLogin() {
           margin-bottom: 0.4rem;
         }
 
-        .login-paper h2 {
+        .login-paper h1 {
           font-family: var(--sans);
           font-weight: 700;
           font-size: 1.6rem;

@@ -54,7 +54,7 @@ export default function MyLoans() {
       <section className="intro">
         <div className="intro-paper">
           <span className="tag">§ Mis préstamos</span>
-          <h2>Tu actividad en la biblioteca</h2>
+          <h1>Tu actividad en la biblioteca</h1>
           <p className="sub">Solicitudes y préstamos ordenados por fecha.</p>
         </div>
       </section>
@@ -79,12 +79,12 @@ export default function MyLoans() {
                 <span className={`status status-${l.status}`}>
                   {LOAN_STATUS_LABEL[l.status]}
                 </span>
-                <h3 className="title">
+                <h2 className="title">
                   {l.books?.title ?? `Libro #${l.book_id}`}
-                </h3>
+                </h2>
                 {l.books?.author && <div className="author">por {l.books.author}</div>}
                 <div className="meta">
-                  Solicitado el {new Date(l.requested_at).toLocaleDateString()}
+                  Solicitado el {new Date(l.requested_at).toLocaleDateString('es-AR')}
                 </div>
               </li>
             );
@@ -113,7 +113,7 @@ export default function MyLoans() {
           margin-bottom: 0.3rem;
         }
 
-        .intro-paper h2 {
+        .intro-paper h1 {
           font-family: var(--sans);
           font-weight: 700;
           font-size: 1.8rem;
