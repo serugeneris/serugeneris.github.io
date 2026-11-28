@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run icons` — renders the favicon set from `public/icon.svg`
 - `npm run deploy` — builds and pushes `out/` to GitHub Pages via `gh-pages` (manual; CI usually handles this)
 
-Pull requests run lint + build via `.github/workflows/ci.yml`. The site is auto-deployed on push to `main` by `.github/workflows/nextjs.yml`, which builds and uploads `out/` as a GitHub Pages artifact. The workflow injects `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` from repo secrets at build time.
+Pull requests run lint + build via `.github/workflows/ci.yml`. `.github/workflows/supabase-keepalive.yml` reads one row from `books` every 3 days so the free-tier project isn't paused for inactivity. The site is auto-deployed on push to `main` by `.github/workflows/nextjs.yml`, which builds and uploads `out/` as a GitHub Pages artifact. The workflow injects `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` from repo secrets at build time.
 
 Node version: **20.19.0** (pinned in the workflow).
 
