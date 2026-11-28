@@ -97,6 +97,52 @@ create trigger loans_sync_book_status
   after insert or update on public.loans
   for each row execute function public.sync_book_status();
 
+-- ---------- Loan request notification (Telegram) ----------
+-- Posts a message to a Telegram chat whenever a loan is requested.
+-- Needs pg_net (async HTTP) and a Vault secret named `telegram_bot_token`,
+-- created in Dashboard → Project Settings → Vault; it is never stored in this repo.
+-- Replace <telegram-chat-id> with the real chat id when setting up a new project.
+-- (pg_net lives in `public` here; it doesn't support moving schemas afterwards.)
+create extension if not exists pg_net;
+
+create or replace function public.notify_loan_request()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, auth, vault, net, extensions
+as $$
+declare
+  v_name  text;
+  v_email text;
+  v_title text;
+  v_token text;
+begin
+  select full_name into v_name  from public.profiles where id = NEW.borrower_id;
+  select email     into v_email from auth.users   where id = NEW.borrower_id;
+  select title     into v_title from public.books where id = NEW.book_id;
+  select decrypted_secret into v_token
+    from vault.decrypted_secrets where name = 'telegram_bot_token';
+
+  perform net.http_post(
+    url := 'https://api.telegram.org/bot' || v_token || '/sendMessage',
+    headers := '{"Content-Type": "application/json"}'::jsonb,
+    body := jsonb_build_object(
+      'chat_id', '<telegram-chat-id>',
+      'text', 'Nuevo pedido de libro' || E'\n' ||
+              'Usuario: ' || coalesce(v_name, 'sin nombre') || E'\n' ||
+              'Email: '   || coalesce(v_email, 'sin email') || E'\n' ||
+              'Libro: '   || coalesce(v_title, 'desconocido')
+    ),
+    timeout_milliseconds := 15000
+  );
+  return NEW;
+end;
+$$;
+
+create trigger on_loan_request
+  after insert on public.loans
+  for each row execute function public.notify_loan_request();
+
 -- ---------- Row Level Security ----------
 alter table public.profiles       enable row level security;
 alter table public.admins         enable row level security;
