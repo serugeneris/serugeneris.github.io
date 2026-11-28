@@ -8,7 +8,7 @@
     "build": "next build",
     "postbuild": "node scripts/generate-feeds.mjs",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "deploy": "node scripts/deploy.mjs",
     "icons": "node scripts/icons/render.mjs",
     "optimize-image": "node scripts/optimize-image.mjs",
