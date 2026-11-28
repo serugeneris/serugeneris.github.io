@@ -4,7 +4,7 @@ date: "2025-06-21"
 description: "Un experimento: del cuento a la reinterpretación de la IA"
 ---
 
-![la-copia-maldita](/images/la-copia-maldita.png)
+![la-copia-maldita](/images/la-copia-maldita.webp)
 
 # El experimento
 
