@@ -1,40 +1,54 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Contrasentido
 
-## Getting Started
+Source for [contrasentido.ar](https://contrasentido.ar): a Spanish-language blog of essays,
+readings and notes from Buenos Aires, plus a small lending library (`/books/`) backed by Supabase.
 
-First, run the development server:
+Built with Next.js (Pages Router) as a fully static export and deployed to GitHub Pages.
+
+## Development
+
+Requires Node 20.19+.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+cp .env.local.example .env.local   # Supabase URL and anon key, only needed for /books/
+npm run dev                        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Local dev server |
+| `npm run build` | Static export to `out/`, then writes `feed.xml` and `sitemap.xml` |
+| `npm run lint` | ESLint |
+| `npm run og` | Renders the social preview cards (needs Playwright with Chromium) |
+| `npm run optimize-image -- <file>` | Converts an image to WebP (max 1600px wide) for use in a post |
+| `npm run icons` | Renders the favicon set from `public/icon.svg` |
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+Pull requests are linted and built by CI; pushes to `main` deploy automatically.
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+## Writing a post
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+1. Add `posts/<slug>.md` with front matter:
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+   ```markdown
+   ---
+   title: "Título de la entrada"
+   date: "2026-01-17"
+   description: "Una o dos oraciones para la portada, buscadores y redes."
+   ---
+   ```
 
-## Learn More
+2. Put images in `public/images/`, run `npm run optimize-image -- public/images/<file>`,
+   delete the original and reference the `.webp`. Write alt text that describes the image:
+   `![Descripción de la imagen](/images/<file>.webp)`.
+3. Run `npm run og` to render the post's social card, and commit
+   `public/images/og/<slug>.png` along with the post.
 
-To learn more about Next.js, take a look at the following resources:
+## Library
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The `/books/` pages talk to Supabase from the browser. Schema, migrations and setup are in
+[`supabase/README.md`](supabase/README.md).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+[Apache 2.0](LICENSE)
