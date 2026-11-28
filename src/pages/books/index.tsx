@@ -132,7 +132,7 @@ export default function BooksIndex() {
         <div className="intro-paper">
           <div>
             <span className="intro-tag">§ Biblioteca</span>
-            <h2 className="intro-title">Una colección abierta</h2>
+            <h1 className="intro-title">Una colección abierta</h1>
             <p className="intro-sub">Pedidos, devoluciones y comentarios.</p>
           </div>
           <nav className="auth-nav">
@@ -190,7 +190,7 @@ export default function BooksIndex() {
 
               <div className="book-head">
                 <div className="book-info">
-                  <h3 className="book-title">{b.title}</h3>
+                  <h2 className="book-title">{b.title}</h2>
                   {b.author && <div className="book-author">por {b.author}</div>}
                   <div className="book-meta">
                     {b.publisher && <span>{b.publisher}</span>}
