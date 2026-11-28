@@ -16,6 +16,7 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.106.2",
     "gray-matter": "^4.0.3",
+    "hast-util-sanitize": "^5.0.2",
     "next": "16.2.6",
     "react": "^18",
     "react-dom": "^18",
