@@ -16,15 +16,17 @@ export default function Search({ onSearch }) {
   };
 
   return (
-    <form className="search-form" onSubmit={handleSubmit}>
+    <form className="search-form" role="search" onSubmit={handleSubmit}>
+      <label htmlFor="post-search" className="visually-hidden">Buscar entradas</label>
       <input
+        id="post-search"
         type="search"
         value={query}
         onChange={handleChange}
         placeholder="Buscar entradas…"
         className="search-input"
       />
-      <button type="submit" className="search-button" aria-label="Buscar">
+      <button type="submit" className="search-button">
         Buscar
       </button>
 

@@ -57,7 +57,7 @@ export default function Home({ allPostsData }) {
         <section className="featured">
           <article className="featured-paper">
             <span className="stamp">Última</span>
-            <div className="num">№ {String(total).padStart(2, '0')} · {formatDate(latestPost.date)}</div>
+            <div className="num">№ {String(total).padStart(2, '0')} · <time dateTime={latestPost.date}>{formatDate(latestPost.date)}</time></div>
             <h2 className="featured-title">
               <Link href={`/posts/${latestPost.id}`}>{latestPost.title}</Link>
             </h2>
@@ -71,7 +71,7 @@ export default function Home({ allPostsData }) {
       <div className="sec">
         <h3 className="sec-title">{isSearching ? 'resultados' : 'archivo'}</h3>
         <span className="rule"></span>
-        <span className="count">
+        <span className="count" aria-live="polite">
           {otherPosts.length} {otherPosts.length === 1 ? 'entrada' : 'entradas'}
         </span>
       </div>
@@ -92,7 +92,7 @@ export default function Home({ allPostsData }) {
                   <Link href={`/posts/${post.id}`}>{post.title}</Link>
                 </h3>
                 <p className="card-desc">{post.description}</p>
-                <div className="card-footer">{formatDate(post.date)}</div>
+                <div className="card-footer"><time dateTime={post.date}>{formatDate(post.date)}</time></div>
               </article>
             );
           })}

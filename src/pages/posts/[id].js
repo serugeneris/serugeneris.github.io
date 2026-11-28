@@ -36,7 +36,7 @@ export default function Post({ postData }) {
 
       <article className="post-paper">
         <header className="post-header">
-          <div className="post-meta">Entrada · {formatDate(postData.date)}</div>
+          <div className="post-meta">Entrada · <time dateTime={postData.date}>{formatDate(postData.date)}</time></div>
           <h1 className="post-title">{postData.title}</h1>
           {postData.description && (
             <p className="post-dek">{postData.description}</p>
