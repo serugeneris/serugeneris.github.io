@@ -1,25 +1,24 @@
 // components/layout.js
 import Link from 'next/link';
-import Head from 'next/head';
 
 export default function Layout({ children, home = false }) {
   const wordmark = (
     <>Contra<span className="flipped" aria-hidden="true">s</span><span className="sr-only">s</span>entido</>
   );
 
+  // Only the home page uses the site name as its <h1>; other pages have
+  // their own heading (e.g. the post title), so a page never has two.
   const brand = home ? (
     <h1 className="brand-name">{wordmark}</h1>
   ) : (
-    <h1 className="brand-name">
+    <p className="brand-name">
       <Link href="/">{wordmark}</Link>
-    </h1>
+    </p>
   );
 
   return (
     <div className="page">
-      <Head>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-      </Head>
+      <a href="#contenido" className="skip-link">Saltar al contenido</a>
 
       <header className="site-header">
         <div className="header-paper">
@@ -27,14 +26,14 @@ export default function Layout({ children, home = false }) {
             {brand}
             <span className="brand-sub">ensayos, lecturas y notas</span>
           </div>
-          <nav className="site-nav">
-            <Link href="/" className={home ? 'on' : ''}>Inicio</Link>
+          <nav className="site-nav" aria-label="Principal">
+            <Link href="/" className={home ? 'on' : ''} aria-current={home ? 'page' : undefined}>Inicio</Link>
             <Link href="/books/">Biblioteca</Link>
           </nav>
         </div>
       </header>
 
-      <main className="site-main">{children}</main>
+      <main id="contenido" className="site-main" tabIndex={-1}>{children}</main>
 
       <footer className="site-footer">
         <span>© {new Date().getFullYear()} Contrasentido</span>
@@ -78,6 +77,7 @@ export default function Layout({ children, home = false }) {
           font-weight: 700;
           font-size: 1.8rem;
           letter-spacing: -0.015em;
+          line-height: 1.15;
           margin: 0;
         }
 

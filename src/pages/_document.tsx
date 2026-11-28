@@ -2,11 +2,11 @@ import { Html, Head, Main, NextScript } from "next/document";
 
 export default function Document() {
   return (
-    <Html lang="en">
+    <Html lang="es-AR">
       <Head>
         <meta charSet="utf-8" />
         <link rel="icon" href="/images/contrasentido.png" />
-        <meta httpEquiv="Content-Type" content="text/html; charset=utf-8" />
+        <link rel="alternate" type="application/rss+xml" title="Contrasentido" href="/feed.xml" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

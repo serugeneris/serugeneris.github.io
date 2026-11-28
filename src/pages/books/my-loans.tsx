@@ -46,7 +46,10 @@ export default function MyLoans() {
 
   return (
     <Layout>
-      <Head><title>Mis préstamos · Biblioteca</title></Head>
+      <Head>
+        <title>Mis préstamos · Biblioteca</title>
+        <meta name="robots" content="noindex" />
+      </Head>
 
       <section className="intro">
         <div className="intro-paper">

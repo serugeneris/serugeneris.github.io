@@ -1,10 +1,11 @@
 // pages/index.js
-import Head from 'next/head';
 import { useState, useCallback } from 'react';
 import Link from 'next/link';
 import Layout from '../components/layout';
 import Search from '../components/search';
+import Seo from '../components/seo';
 import { getSortedPostsData } from '../../lib/posts';
+import { SITE_NAME, SITE_URL } from '../../lib/site.mjs';
 
 function formatDate(iso) {
   if (!iso) return '';
@@ -13,7 +14,7 @@ function formatDate(iso) {
 }
 
 export default function Home({ allPostsData }) {
-  const [filteredPosts, setFilteredPosts] = useState(allPostsData.slice(1));
+  const [filteredPosts, setFilteredPosts] = useState(allPostsData);
   const [isSearching, setIsSearching] = useState(false);
 
   const latestPost = allPostsData[0];
@@ -22,16 +23,16 @@ export default function Home({ allPostsData }) {
 
   const handleSearch = useCallback((query) => {
     if (!query.trim()) {
-      setFilteredPosts(allPostsData.slice(1));
+      setFilteredPosts(allPostsData);
       setIsSearching(false);
       return;
     }
     const lowerCaseQuery = query.toLowerCase();
-    const results = allPostsData.slice(1).filter(post => {
+    const results = allPostsData.filter(post => {
       return (
         post.title.toLowerCase().includes(lowerCaseQuery) ||
         post.excerpt.toLowerCase().includes(lowerCaseQuery) ||
-        post.description.toLowerCase().includes(lowerCaseQuery) ||
+        (post.description || '').toLowerCase().includes(lowerCaseQuery) ||
         (post.tags && post.tags.some(tag => tag.toLowerCase().includes(lowerCaseQuery)))
       );
     });
@@ -41,19 +42,22 @@ export default function Home({ allPostsData }) {
 
   return (
     <Layout home>
-      <Head>
-        <title>Contrasentido</title>
-        <meta property="og:title" content="Contrasentido" />
-        <meta property="og:description" content="Bienvenidos a Contrasentido, un blog de temas variados." />
-        <meta property="og:image" content="/images/contrasentido.png" />
-        <meta property="og:url" content="https://contrasentido.ar" />
-      </Head>
+      <Seo
+        description="Contrasentido: ensayos, lecturas y notas desde Buenos Aires. Política, educación, tecnología y cultura."
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'Blog',
+          name: SITE_NAME,
+          url: `${SITE_URL}/`,
+          inLanguage: 'es-AR',
+        }}
+      />
 
       {latestPost && (
         <section className="featured">
           <article className="featured-paper">
             <span className="stamp">Última</span>
-            <div className="num">№ {String(total).padStart(2, '0')} · {formatDate(latestPost.date)}</div>
+            <div className="num">№ {String(total).padStart(2, '0')} · <time dateTime={latestPost.date}>{formatDate(latestPost.date)}</time></div>
             <h2 className="featured-title">
               <Link href={`/posts/${latestPost.id}`}>{latestPost.title}</Link>
             </h2>
@@ -67,7 +71,7 @@ export default function Home({ allPostsData }) {
       <div className="sec">
         <h3 className="sec-title">{isSearching ? 'resultados' : 'archivo'}</h3>
         <span className="rule"></span>
-        <span className="count">
+        <span className="count" aria-live="polite">
           {otherPosts.length} {otherPosts.length === 1 ? 'entrada' : 'entradas'}
         </span>
       </div>
@@ -79,7 +83,7 @@ export default function Home({ allPostsData }) {
       {otherPosts.length > 0 ? (
         <div className="grid">
           {otherPosts.map((post, i) => {
-            const num = String(total - 1 - i).padStart(2, '0');
+            const num = String(total - allPostsData.indexOf(post)).padStart(2, '0');
             const tone = ['peach', 'sage', 'sand', 'paper1', 'peach', 'sage'][i % 6];
             return (
               <article key={post.id} className={`card card-${tone} card-${i % 4}`}>
@@ -88,7 +92,7 @@ export default function Home({ allPostsData }) {
                   <Link href={`/posts/${post.id}`}>{post.title}</Link>
                 </h3>
                 <p className="card-desc">{post.description}</p>
-                <div className="card-footer">{formatDate(post.date)}</div>
+                <div className="card-footer"><time dateTime={post.date}>{formatDate(post.date)}</time></div>
               </article>
             );
           })}
