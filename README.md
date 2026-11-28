@@ -23,6 +23,7 @@ npm run dev                        # http://localhost:3000
 | `npm run og` | Renders the social preview cards (needs Playwright with Chromium) |
 | `npm run optimize-image -- <file>` | Converts an image to WebP (max 1600px wide) for use in a post |
 | `npm run icons` | Renders the favicon set from `public/icon.svg` |
+| `npm run covers -- <books.json> [out]` | Looks up Open Library covers for library books without one; writes a review JSON and an UPDATE script (see the header of `scripts/fetch-covers.mjs`) |
 
 Pull requests are linted and built by CI; pushes to `main` deploy automatically.
 

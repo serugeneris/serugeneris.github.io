@@ -10,6 +10,7 @@
     "start": "next start",
     "lint": "eslint .",
     "deploy": "node scripts/deploy.mjs",
+    "covers": "node scripts/fetch-covers.mjs",
     "icons": "node scripts/icons/render.mjs",
     "optimize-image": "node scripts/optimize-image.mjs",
     "og": "node scripts/og/render.cjs"
