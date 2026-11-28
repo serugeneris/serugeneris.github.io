@@ -34,6 +34,8 @@ export default function BooksIndex() {
   const [draft, setDraft] = useState('');
   const [posting, setPosting] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
+  // Covers that failed to load fall back to the placeholder instead of a broken image.
+  const [brokenCovers, setBrokenCovers] = useState<ReadonlySet<number>>(new Set());
 
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<StatusFilter>('all');
@@ -207,6 +209,25 @@ export default function BooksIndex() {
               </span>
 
               <div className="book-head">
+                {/* Decorative: the title is right beside it, so alt text would only repeat it.
+                    Plain <img>: next/image can't optimize on a static export anyway. */}
+                {b.cover_url && !brokenCovers.has(b.id) ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    className="book-cover"
+                    src={b.cover_url}
+                    alt=""
+                    width={72}
+                    height={108}
+                    loading="lazy"
+                    decoding="async"
+                    onError={() => setBrokenCovers((prev) => new Set(prev).add(b.id))}
+                  />
+                ) : (
+                  <span className="book-cover book-cover-blank" aria-hidden="true">
+                    {b.title.trim().charAt(0)}
+                  </span>
+                )}
                 <div className="book-info">
                   <h2 className="book-title">{b.title}</h2>
                   {b.author && <div className="book-author">por {b.author}</div>}
@@ -504,9 +525,33 @@ export default function BooksIndex() {
 
         .book-head {
           display: grid;
-          grid-template-columns: 1fr auto;
+          grid-template-columns: auto 1fr auto;
           gap: 1.2rem;
           align-items: end;
+        }
+
+        .book-cover {
+          display: block;
+          width: 72px;
+          height: 108px;
+          object-fit: cover;
+          background: var(--paper-4);
+          box-shadow: var(--paper-shadow);
+          transform: rotate(-1.5deg);
+        }
+
+        .book-cover-blank {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-family: var(--serif);
+          font-style: italic;
+          font-size: 2.2rem;
+          text-transform: uppercase;
+          color: var(--muted);
+          border: 1px dashed var(--muted);
+          box-shadow: none;
+          background: transparent;
         }
 
         .book-info {
@@ -719,8 +764,17 @@ export default function BooksIndex() {
           }
 
           .book-head {
-            grid-template-columns: 1fr;
-            align-items: stretch;
+            grid-template-columns: auto 1fr;
+            align-items: center;
+          }
+
+          .book-cover {
+            width: 56px;
+            height: 84px;
+          }
+
+          .book-action {
+            grid-column: 1 / -1;
           }
 
           .book-info {
