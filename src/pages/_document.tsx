@@ -6,7 +6,7 @@ export default function Document() {
       <Head>
         <meta charSet="utf-8" />
         <link rel="icon" href="/images/contrasentido.png" />
-        <meta httpEquiv="Content-Type" content="text/html; charset=utf-8" />
+        <link rel="alternate" type="application/rss+xml" title="Contrasentido" href="/feed.xml" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
