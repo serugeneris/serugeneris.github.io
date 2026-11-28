@@ -4,7 +4,7 @@ date: "2025-04-13"
 description: "Existe un rumoreo intenso en distintas áreas de la educación producto de la aparición de los LLMs (Modelos de lenguaje) y la IA generativa: ¿cómo afectan estas nuevas herramientas a los métodos de aprendizaje actuales y especialmente a los estudiantes?"
 ---
 
-![university-library](/images/university-library.webp)
+![Sala de lectura de una biblioteca universitaria de estilo gótico, con techos altos, grandes ventanales y estudiantes trabajando en largas mesas de madera](/images/university-library.webp)
 
 Existe un debate intenso en distintas áreas de la educación producto de la aparición de los LLMs (Modelos de lenguaje) y la IA generativa: ¿cómo afectan estas nuevas herramientas a los métodos de aprendizaje actuales y, en particular, a los estudiantes?
 
@@ -24,7 +24,7 @@ Eje del "resultado deseado". Diferencia entre:
 1. interacciones de *resolución de problemas* (el objetivo principal es encontrar una respuesta o solución a una pregunta específica)
 2. interacciones de *creación de contenidos* (se busca generar textos más extensos, como ensayos o presentaciones)
 
-![patrones-de-interacción](/images/ia-usage-axis.webp)
+![Cuadro de doble entrada que cruza el tipo de interacción (resolución de problemas o creación de contenidos) con el modo (directo o colaborativo): directo y resolución, el estudiante busca soluciones o explicaciones; directo y creación, materiales completos; colaborativo y resolución, resolución guiada de problemas; colaborativo y creación, refinamiento iterativo](/images/ia-usage-axis.webp)
 
 Mediante este esquema, identificaron cuatro patrones principales, distribuidos de forma relativamente equitativa (entre 23% y 29% cada uno):
 
@@ -47,7 +47,7 @@ Para entender cómo los estudiantes delegaban las tareas cognitivas en la IA, lo
 
 El estudio reveló que los estudiantes usan la IA predominantemente para tareas cognitivas de orden superior, destacandose Crear (39.8%) y Analizar (30.2%). Las tareas de orden inferior, como Aplicar (10.9%), Comprender (10.0%) y Recordar (1.8%), aparecieron con menor frecuencia en las interacciones analizadas. Este patrón sugiere la preocupante posibilidad de que los estudiantes estén delegando en la IA el desarrollo de habilidades cognitivas fundamentales.
 
-![taxonomia-de-bloom](/images/blooms-taxonomy.webp)
+![Gráfico de barras con el porcentaje de interacciones en cada nivel de la taxonomía de Bloom: Crear 39,8 %, Evaluar 5,5 %, Analizar 30,2 %, Aplicar 10,9 %, Comprender 10,0 % y Recordar 1,8 %](/images/blooms-taxonomy.webp)
 
 ## Limitaciones del estudio
 
