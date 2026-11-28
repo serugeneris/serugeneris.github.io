@@ -20,7 +20,7 @@ async function deploy() {
     console.log('Deploying to GitHub Pages...');
     await execAsync('npx gh-pages -d out -t true');
     
-    console.log('Deployment complete! Your site should be available shortly at https://serugeneris.github.io');
+    console.log('Deployment complete! Your site should be available shortly at https://contrasentido.ar');
   } catch (error) {
     console.error('Deployment failed:', error);
     process.exit(1);
