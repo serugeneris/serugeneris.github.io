@@ -13,7 +13,7 @@ function formatDate(iso) {
 }
 
 export default function Home({ allPostsData }) {
-  const [filteredPosts, setFilteredPosts] = useState(allPostsData.slice(1));
+  const [filteredPosts, setFilteredPosts] = useState(allPostsData);
   const [isSearching, setIsSearching] = useState(false);
 
   const latestPost = allPostsData[0];
@@ -22,16 +22,16 @@ export default function Home({ allPostsData }) {
 
   const handleSearch = useCallback((query) => {
     if (!query.trim()) {
-      setFilteredPosts(allPostsData.slice(1));
+      setFilteredPosts(allPostsData);
       setIsSearching(false);
       return;
     }
     const lowerCaseQuery = query.toLowerCase();
-    const results = allPostsData.slice(1).filter(post => {
+    const results = allPostsData.filter(post => {
       return (
         post.title.toLowerCase().includes(lowerCaseQuery) ||
         post.excerpt.toLowerCase().includes(lowerCaseQuery) ||
-        post.description.toLowerCase().includes(lowerCaseQuery) ||
+        (post.description || '').toLowerCase().includes(lowerCaseQuery) ||
         (post.tags && post.tags.some(tag => tag.toLowerCase().includes(lowerCaseQuery)))
       );
     });
@@ -79,7 +79,7 @@ export default function Home({ allPostsData }) {
       {otherPosts.length > 0 ? (
         <div className="grid">
           {otherPosts.map((post, i) => {
-            const num = String(total - 1 - i).padStart(2, '0');
+            const num = String(total - allPostsData.indexOf(post)).padStart(2, '0');
             const tone = ['peach', 'sage', 'sand', 'paper1', 'peach', 'sage'][i % 6];
             return (
               <article key={post.id} className={`card card-${tone} card-${i % 4}`}>
