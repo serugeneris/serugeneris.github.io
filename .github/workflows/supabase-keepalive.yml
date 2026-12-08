@@ -3,9 +3,8 @@ name: Supabase keep-alive
 # Free-tier Supabase projects are paused after about a week without database
 # activity, which takes the library (/books/) offline until restored by hand.
 # A tiny read every few days keeps the project active.
+# Scheduled runs are deactivated; run manually from the Actions tab if needed.
 on:
-  schedule:
-    - cron: "17 13 */3 * *" # every 3 days, 13:17 UTC
   workflow_dispatch:
 
 permissions: {}
