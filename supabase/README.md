@@ -20,9 +20,9 @@
 9. Sign in once via `/books/login`, then find your user id under Authentication → Users and run:
    `insert into public.admins (user_id) values ('<your-user-id>');`
 
-The free tier pauses projects after about a week without activity;
-`.github/workflows/supabase-keepalive.yml` prevents that as long as the repo
-secrets above are set.
+The free tier pauses projects after about a week without activity. There is
+no keep-alive workflow in this repo, so the project will pause unless something
+else touches it; unpause it from the Supabase dashboard if `/books/` goes down.
 
 ## Changing the schema
 
